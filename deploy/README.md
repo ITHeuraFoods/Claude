@@ -78,12 +78,8 @@ Sin licencia de Remediations, un platform script solo devuelve a Intune éxito o
 - **Exit 1 si hay algo que arreglar** → en Intune (Devices → Scripts → el script → Device status)
   la lista de equipos «Failed» es la lista de equipos con problemas. No cambia nada en el equipo.
 - **Envía su línea de estado al hub** (`POST http://mcp.heurafoods.com:3003/diag`, con el secreto de
-  registro) cuando lo alcanza. El hub la guarda en `<RUTA_HUB>/diag/equipos.tsv`; la última
-  línea de cada equipo es la que vale:
-
-  ```bash
-  ssh srv-mcp "sudo sort -t\$'\t' -k2,2 -k1,1 <RUTA_HUB>/diag/equipos.tsv | awk -F'\t' '{u[\$2]=\$0} END{for(k in u) print u[k]}' | sort -k4"
-  ```
+  registro) cuando lo alcanza. El hub la guarda en su fichero de diagnóstico (ver repo privado MCP); la última
+  línea de cada equipo es la que vale (cómo consultarlo: README del repo privado MCP).
 - También deja la línea en `%LOCALAPPDATA%\HeuraIT\claude-diag.log` del equipo.
 
 Formato: `EQUIPO usuario | plugin=1.5.1 mcp-con-token=3/3 hub-alcanzable=3/3 | OK` o

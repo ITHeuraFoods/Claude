@@ -11,7 +11,8 @@ if (-not $IsPS7) {
 }
 
 $ODOO_URL   = 'https://erp.heurafoods.com'
-$ODOO_DB    = '<ODOO_DB>'
+$ODOO_DB    = $env:HEURA_ODOO_DB
+if (-not $ODOO_DB) { Write-Host 'Falta HEURA_ODOO_DB. Pide el valor a IT.' -ForegroundColor Red; exit 1 }
 $TOKEN_FILE = Join-Path $env:TEMP '.odoo_session_heura.json'
 
 Write-Host ''

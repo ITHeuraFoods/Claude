@@ -234,7 +234,7 @@ def main():
 
     if not token:
         salir("La sesion quedo registrada, pero el servidor no emitio token.\n"
-              "Avisa a IT: hay que revisar <RUTA_HUB>/auth en el hub.", 2)
+              "Avisa a IT: hay que revisar el almacén de tokens del hub.", 2)
 
     print("Actualizando la configuracion local de Claude...")
     total = 0

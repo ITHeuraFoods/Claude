@@ -14,9 +14,10 @@ if (-not $IsPS7) {
     [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
 }
 
-$SAP_HOST   = 'https://<SAP_HOST>:44300'
-$SAP_VHOST  = '<SAP_VHOST>'
-$SAP_CLIENT = '100'
+$SAP_HOST   = $env:HEURA_SAP_HOST     # break-glass: IT facilita los valores
+$SAP_VHOST  = $env:HEURA_SAP_VHOST
+$SAP_CLIENT = $env:HEURA_SAP_CLIENT
+if (-not ($SAP_HOST -and $SAP_VHOST -and $SAP_CLIENT)) { Write-Host 'Faltan HEURA_SAP_HOST / HEURA_SAP_VHOST / HEURA_SAP_CLIENT. Pide los valores a IT.' -ForegroundColor Red; exit 1 }
 $TOKEN_FILE = Join-Path $env:TEMP '.sap_session_heura.json'
 $TEST_URL   = "$SAP_HOST/sap/opu/odata/sap/API_PURCHASEORDER_PROCESS_SRV/A_PurchaseOrder?`$top=1"
 

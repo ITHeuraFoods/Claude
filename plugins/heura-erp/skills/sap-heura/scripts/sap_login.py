@@ -17,9 +17,11 @@ warnings.filterwarnings('ignore')
 if hasattr(sys.stdout, 'buffer'):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
-SAP_HOST   = 'https://<SAP_HOST>:44300'
-SAP_VHOST  = '<SAP_VHOST>'
-SAP_CLIENT = '100'
+SAP_HOST  = os.environ.get('HEURA_SAP_HOST', '')        # break-glass: IT facilita los valores
+SAP_VHOST = os.environ.get('HEURA_SAP_VHOST', '')
+SAP_CLIENT = os.environ.get('HEURA_SAP_CLIENT', '')
+if not (SAP_HOST and SAP_VHOST and SAP_CLIENT):
+    sys.exit('Faltan HEURA_SAP_HOST / HEURA_SAP_VHOST / HEURA_SAP_CLIENT. Pide los valores a IT (uso break-glass).')
 TOKEN_FILE = os.path.join(tempfile.gettempdir(), '.sap_session_heura.json')
 TEST_URL   = f'{SAP_HOST}/sap/opu/odata/sap/API_PURCHASEORDER_PROCESS_SRV/A_PurchaseOrder?$top=1'
 

@@ -187,8 +187,8 @@ permisos...", lanza el login (arriba) y reintenta; el resto de tools no se ven a
 ## Ejemplos de uso
 
 **Email:**
-> "Envía un email a compras@heurafoods.com diciéndoles que el pedido 4500002621 está aprobado, con copia oculta a Marc"
-> → `find_person("Marc")` si hace falta → `send_email(..., bcc="ana@heurafoods.com")`
+> "Envía un email a compras@heurafoods.com diciéndoles que el pedido 4500000001 está aprobado, con copia oculta a Ana"
+> → `find_person("Ana")` si hace falta → `send_email(..., bcc="ana@heurafoods.com")`
 
 **Responder en el hilo con adjunto de SharePoint:**
 > "Responde a Belén con la factura que está en este enlace: https://heurafoods.sharepoint.com/:b:/s/Finanzas/..."

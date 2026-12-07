@@ -54,9 +54,11 @@ if hasattr(sys.stdout, 'buffer'):
 # ════════════════════════════════════════════════════════════════════════════
 #  CONEXIÓN
 # ════════════════════════════════════════════════════════════════════════════
-SAP_HOST  = 'https://<SAP_HOST>:44300'
-SAP_VHOST = '<SAP_VHOST>'
-SAP_CLIENT = '100'              # mandante productivo PS4
+SAP_HOST  = os.environ.get('HEURA_SAP_HOST', '')        # break-glass: IT facilita los valores
+SAP_VHOST = os.environ.get('HEURA_SAP_VHOST', '')
+SAP_CLIENT = os.environ.get('HEURA_SAP_CLIENT', '')
+if not (SAP_HOST and SAP_VHOST and SAP_CLIENT):
+    sys.exit('Faltan HEURA_SAP_HOST / HEURA_SAP_VHOST / HEURA_SAP_CLIENT. Pide los valores a IT (uso break-glass).')
 ODATA_BASE = '/sap/opu/odata/sap'
 TOKEN_FILE = os.path.join(tempfile.gettempdir(), '.sap_session_heura.json')
 

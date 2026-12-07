@@ -14,7 +14,7 @@ if hasattr(sys.stdout, 'buffer'):
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 
 ODOO_URL   = 'https://erp.heurafoods.com'
-ODOO_DB    = '<ODOO_DB>'
+ODOO_DB    = os.environ.get('HEURA_ODOO_DB') or sys.exit('Falta HEURA_ODOO_DB. Pide el valor a IT (uso break-glass).')
 TOKEN_FILE = os.path.join(tempfile.gettempdir(), '.odoo_session_heura.json')
 
 

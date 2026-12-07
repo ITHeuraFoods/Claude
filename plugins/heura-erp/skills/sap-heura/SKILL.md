@@ -128,7 +128,8 @@ y con conocimiento de causa, porque:
 - Usan **las credenciales SAP de quien los ejecute**, no las del hub: los permisos y por
   tanto los resultados pueden ser distintos.
 - No dejan traza en el registro de auditoría del hub.
-- Exigen VPN y Python con dependencias en el equipo.
+- Exigen VPN, Python con dependencias y las variables `HEURA_SAP_HOST`, `HEURA_SAP_VHOST` y
+  `HEURA_SAP_CLIENT` (IT facilita los valores; no están en este repo porque es público).
 
 Si acabas usándolos, dilo explícitamente en la respuesta para que el usuario sepa que ese
 dato no vino por el camino normal.
